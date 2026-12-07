@@ -393,6 +393,7 @@ if reco_args.lcioOutput != "only":
     # get_drop_collections incorrectly splits "type edm4hep::..." into two separate drops
     output_commands.append("drop type edm4hep::RecDqdxCollection")
     output_commands.append("drop type edm4hep::ParticleIDCollection")
+    output_commands.append("keep MarlinTrkTracks_dQdx")
     io_handler.add_edm4hep_writer(f"{reco_args.outputFileBase}_REC.edm4hep.root", output_commands)
 
 
