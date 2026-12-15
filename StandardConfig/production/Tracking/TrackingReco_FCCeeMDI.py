@@ -192,9 +192,10 @@ MyRefitter.Parameters = {
 }
 
 MyCompute_dEdxProcessor = MarlinProcessorWrapper("MyCompute_dEdxProcessor")
-MyCompute_dEdxProcessor.ProcessorType = "Compute_dEdxProcessor"
+MyCompute_dEdxProcessor.ProcessorType = "Compute_dEdxProcessor2021"
 MyCompute_dEdxProcessor.Parameters = {
-    "AngularCorrectionParameters": ["0.635762", "-0.0573237"],
+    "AngularCorrectionParameters": ["0.947962", "0.000684159", "2.76811e-5", "-1.02599e-07"],
+    "doAngularCorr_dEdx": ["true"],
     "EnergyLossErrorTPC": ["0.054"],
     "LDCTrackCollection": ["MarlinTrkTracks"],
     "LowerTruncationFraction": ["0.08"],
