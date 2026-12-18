@@ -348,6 +348,63 @@ for res in [0, 10, 50, 100]:
     }
     TOF_processors.append(proc)
 
+MyLeptonID = MarlinProcessorWrapper("LeptonID")
+MyLeptonID.ProcessorType = "LeptonIDProcessor"
+MyLeptonID.Parameters = {
+    "InputPFOsName": ["PandoraPFOs"],
+    "BuildTree": ["false"],
+    "EvalMVA": ["true"],
+    "weightfile": [
+        "HighLevelReco/PIDFiles/CPID/LeptonID_multi_jet_dEdx_800t_3d_cm50r50_BDTG.weights.xml"
+    ],
+    "dEdxname": ["dEdxPID"],
+}
+
+# fmt: off
+dEdxParameters = ["-1.28883368e-02", "2.72959919e+01", "1.10560871e+01", "-1.74534200e+00", "-9.84887586e-07",
+                   "6.49143971e-02", "1.55775592e+03", "9.31848047e+08",  "2.32201725e-01",  "2.50492066e-04",
+                   "6.54955215e-02", "8.26239081e+04", "1.92933904e+07",  "2.52743206e-01",  "2.26657525e-04",
+                   "7.52235689e-02", "1.59710415e+04", "1.79625604e+06",  "3.15315795e-01",  "2.30414997e-04",
+                   "7.92251260e-02", "6.38129720e+04", "3.82995071e+04",  "2.80793601e-01",  "7.14371743e-04",
+                   "1"]
+# fmt: on
+
+MyComprehensivePID = MarlinProcessorWrapper("ComprehensivePID")
+MyComprehensivePID.ProcessorType = "ComprehensivePIDProcessor"
+MyComprehensivePID.Parameters = {
+    "PFOCollection": ["PandoraPFOs"],
+    "RecoMCTruthLink": ["RecoMCTruthLink"],
+    "modeExtract": ["true"],
+    "modeTrain": ["false"],
+    "modeInfer": ["true"],
+    "TTreeFileName": [""],
+    "reffile": ["HighLevelReco/PIDFiles/CPID/Ref_singleP_18bins_2026.txt"],
+    "signalPDGs": ["11", "13", "211", "321", "2212"],
+    "backgroundPDGs": [],
+    "plotFolder": [""],
+    "fileFormat": [".png"],
+    "momMin": ["0.1"],
+    "momMax": ["100"],
+    "momLog": ["true"],
+    "momNBins": ["12"],
+    "cutD0": ["0"],
+    "cutZ0": ["0"],
+    "cutLamMin": ["0"],
+    "cutLamMax": ["0"],
+    "cutNTracksMin": ["1"],
+    "cutNTracksMax": ["-1"],
+    "inputAlgoSpecs": ["dEdx_RCD:dEdx_RCD", "Pandora", "LeptonID"],
+    "dEdx_RCD.F": dEdxParameters,
+    "trainModelSpecs": ["TMVA_BDT_MC:CPID_singleP_18bins_2026"],
+    "trainingObservables": [],
+    "CPID_singleP_18bins_2026.S": [
+        "!V:!Silent:Color:DrawProgressBar:Transformations=I;D;P;G,D:AnalysisType=multiclass",
+        "SplitMode=Random:NormMode=NumEvents:!V",
+        "!V:!H:NTrees=1000:BoostType=Grad:Shrinkage=0.10:UseBaggedBoost:BaggedSampleFraction=0.50:nCuts=30:MaxDepth=5",
+        "dEdx_RCD_piDis>-900&&dEdx_RCD_kaDis>-900",
+    ],
+}
+
 HighLevelReco_FCCeeSequence = [
     MyAdd4MomCovMatrixCharged,
     MyAddClusterProperties,
@@ -363,8 +420,6 @@ HighLevelReco_FCCeeSequence = [
     VertexFinder,
     TrackLengthProcessor,
     *TOF_processors,
-    # to do: add the following parts of the current MiniDST.xml here
-    # <processor name="LeptonID"/>
-    # <processor name="ComprehensivePID_singleP"/>
-    # <processor name="ComprehensivePID_2fZhad"/>
+    MyLeptonID,
+    MyComprehensivePID,
 ]
