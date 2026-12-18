@@ -351,6 +351,7 @@ for res in [0, 10, 50, 100]:
 MyLeptonID = MarlinProcessorWrapper("LeptonID")
 MyLeptonID.ProcessorType = "LeptonIDProcessor"
 MyLeptonID.Parameters = {
+    "InputPFOsName": ["PandoraPFOs"],
     "BuildTree": ["false"],
     "EvalMVA": ["true"],
     "weightfile": [
@@ -377,10 +378,7 @@ MyComprehensivePID.Parameters = {
     "modeTrain": ["false"],
     "modeInfer": ["true"],
     "TTreeFileName": [""],
-    "reffile": [
-        "HighLevelReco/PIDFiles/CPID/Ref_singleP_16bins_conservative.txt",
-        "HighLevelReco/PIDFiles/CPID/Ref_2fZhad_18bins_conservative.txt",
-    ],
+    "reffile": ["HighLevelReco/PIDFiles/CPID/Ref_singleP_18bins_2026.txt"],
     "signalPDGs": ["11", "13", "211", "321", "2212"],
     "backgroundPDGs": [],
     "plotFolder": [""],
@@ -395,21 +393,11 @@ MyComprehensivePID.Parameters = {
     "cutLamMax": ["0"],
     "cutNTracksMin": ["1"],
     "cutNTracksMax": ["-1"],
-    "inputAlgoSpecs": ["dEdx_RCD:dEdx_RCD", "TOF:TOF100", "Pandora", "LeptonID"],
-    "TOF100.S": ["TOFEstimators100ps"],
+    "inputAlgoSpecs": ["dEdx_RCD:dEdx_RCD", "Pandora", "LeptonID"],
     "dEdx_RCD.F": dEdxParameters,
-    "trainModelSpecs": [
-        "TMVA_BDT_MC:CPID_singleP_16bins_cons",
-        "TMVA_BDT_MC:CPID_2fZhad_18bins_cons",
-    ],
+    "trainModelSpecs": ["TMVA_BDT_MC:CPID_singleP_18bins_2026"],
     "trainingObservables": [],
-    "CPID_singleP_16bins_cons.S": [
-        "!V:!Silent:Color:DrawProgressBar:Transformations=I;D;P;G,D:AnalysisType=multiclass",
-        "SplitMode=Random:NormMode=NumEvents:!V",
-        "!V:!H:NTrees=1000:BoostType=Grad:Shrinkage=0.10:UseBaggedBoost:BaggedSampleFraction=0.50:nCuts=30:MaxDepth=5",
-        "dEdx_RCD_piDis>-900&&dEdx_RCD_kaDis>-900",
-    ],
-    "CPID_2fZhad_18bins_cons.S": [
+    "CPID_singleP_18bins_2026.S": [
         "!V:!Silent:Color:DrawProgressBar:Transformations=I;D;P;G,D:AnalysisType=multiclass",
         "SplitMode=Random:NormMode=NumEvents:!V",
         "!V:!H:NTrees=1000:BoostType=Grad:Shrinkage=0.10:UseBaggedBoost:BaggedSampleFraction=0.50:nCuts=30:MaxDepth=5",
