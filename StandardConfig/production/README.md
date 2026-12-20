@@ -126,9 +126,14 @@ Marlin MarlinStdReco.xml \
 
 ### 3a. Run the reconstruction using Gaudi in Key4hep
 
-If you are in a Key4hep environment you can also run the reconstruction using
-the [k4MarlinWrapper](https://github.com/key4hep/k4MarlinWrapper) and the Gaudi
-based framework via
+To use Gaudi, initialise the Key4hep environment rather than iLCSoft:
+
+```shell
+source /cvmfs/sw.hsf.org/key4hep/setup.sh
+```
+
+You can then run the reconstruction using the [k4MarlinWrapper](https://github.com/key4hep/k4MarlinWrapper)
+and the Gaudi based framework via
 
 ```shell
 k4run ILDReconstruction.py --inputFiles=bbudsc_3evt_SIM.slcio
@@ -136,6 +141,14 @@ k4run ILDReconstruction.py --inputFiles=bbudsc_3evt_SIM.slcio
 
 This will by default produce an [EDM4hep](https://github.com/key4hep/EDM4hep)
 output file with similar contents as the *REC* file described above.
+
+By default, the `HighLevelReco` part of the full chain contains CPID, whose weight
+files added after 2026 are no longer tracked by git and need to be explicitly
+downloaded. This can be done automatically by running
+```shell
+. fetch_weichtfiles.sh
+```
+in the production folder.
 
 `ILDReconstruction.py` has a few command line options / flags
 - `--inputFiles` takes a list of input files to run over. It will automatically
